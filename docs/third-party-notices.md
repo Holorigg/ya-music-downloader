@@ -3,7 +3,15 @@
 [MIT](../LICENSE) относится к собственному коду проекта. Сторонние компоненты
 и материалы распространяются по своим лицензиям.
 
-## Windows
+## Windows 2.1
+
+В клиенте используются GPUI CE, rodio, Symphonia, ring и другие библиотеки Rust.
+Версии зафиксированы в [Cargo.lock](../desktop/rust/Cargo.lock). Установщик
+включает THIRD-PARTY.txt с лицензиями зависимостей. Для отдельного EXE этот
+файл [доступен в релизе](https://github.com/Holorigg/ya-music-downloader/releases/download/v2.1.0/THIRD-PARTY.txt).
+Установщик собран с помощью [Inno Setup](https://jrsoftware.org/isinfo.php).
+
+## Windows 2.0.4
 
 Python-пакеты для запуска из исходников устанавливаются из PyPI. Готовые
 Windows-сборки включают Python, Qt и нужные зависимости; они, wheels и

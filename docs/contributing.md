@@ -28,7 +28,22 @@ Robolectric проверяет логику и отрисовывает наст
 инициализации нативного runtime Robolectric; тесты отрисовки остаются
 включены в режиме `NATIVE`. Прохождение этого набора на Linux пока не подтверждено.
 
-## Сборки Windows
+## Выпуск Windows
+
+Для сборки установщика нужны PowerShell 7, Python 3, Rust MSVC и Inno Setup 6.
+Из папки desktop запусти `./build-installer.ps1`. Для официального релиза
+добавь `-Sign` на компьютере с закрытым ключом Windows CNG
+`Holorigg.MyMusic.Release.v1`. Публичный ключ вшит в клиент.
+Потеря закрытого ключа потребует ручной установки клиента с новым ключом.
+
+В desktop/rust выполни `cargo test --release --locked` и после подписания
+`cargo test --release --locked release_signature -- --ignored`.
+Для публикации используй только файлы из списка SHA256SUMS.txt и сам список.
+Сохраняй имена MyMusic-Setup.exe и MyMusic-Setup.exe.sig. Подпись RSA относится
+к номеру версии и SHA-256 установщика. Это отдельная проверка внутри клиента.
+Новая версия становится доступна после публикации стабильного релиза GitHub.
+
+## Сборки Windows 2.0.4
 
 Используй Windows x64 и Python 3.12. Установи зависимости приложения и
 `desktop/build-requirements.txt` в отдельное виртуальное окружение.
@@ -91,10 +106,9 @@ Android: тесты `RenderChecks` создают демоэкраны в `andro
 
 ## Изменения
 
-- Windows и Android выпускаются с одним номером версии. Обновляй `VERSION`
-  в `desktop/app.py` и `versionName` в `android/android-app/build.gradle`
-  вместе; для Android также увеличивай `versionCode`. Тег релиза — `vX.Y.Z`.
-  Перед выпуском выполни `python tools/check_versions.py --tag vX.Y.Z`.
+- Версию Windows задаёт `desktop/rust/Cargo.toml`. Проверь тег командой
+  `python tools/check_versions.py --tag vX.Y.Z`. У Android и старого клиента
+  Python сохранена версия 2.0.4.
 - Сохраняй файлы при скрытии или очистке архива, а также проверку целостности
   и защиту от перезаписи посторонних файлов.
 - Не отправляй OAuth-токен серверам аудио, обложек или текстов.

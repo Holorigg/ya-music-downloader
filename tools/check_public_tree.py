@@ -30,7 +30,7 @@ PRIVATE_NAMES = {
     "token.json", ".env", "agents.md", "claude.md", "gemini.md",
 }
 TEXT_SUFFIXES = {
-    ".py", ".java", ".xml", ".md", ".txt", ".gradle", ".properties",
+    ".rs", ".iss", ".toml", ".py", ".java", ".xml", ".md", ".txt", ".gradle", ".properties",
     ".ps1", ".cmd", ".bat", ".yml", ".yaml", ".json", ".pro",
 }
 TOKEN_PATTERN = re.compile(r"\b(?:y0_[A-Za-z0-9_-]{40,}|AQAAA[A-Za-z0-9_-]{50,})\b")

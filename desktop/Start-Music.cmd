@@ -1,7 +1,13 @@
 @echo off
-if not exist "%~dp0.venv\Scripts\pythonw.exe" (
-    echo Run setup.ps1 first to install Python dependencies.
-    pause
-    exit /b 1
+setlocal
+set "APP=%~dp0dist\rust\MyMusic.exe"
+if not exist "%APP%" (
+    if exist "%~dp0rust\target\release\my-music.exe" (
+        set "APP=%~dp0rust\target\release\my-music.exe"
+    ) else (
+        echo Run build-rust.ps1 first. The previous version is available via Start-Legacy.cmd.
+        pause
+        exit /b 1
+    )
 )
-start "" /D "%~dp0" "%~dp0.venv\Scripts\pythonw.exe" -X utf8 "%~dp0gui_launcher.py"
+start "" "%APP%"

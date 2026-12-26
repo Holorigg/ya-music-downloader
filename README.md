@@ -1,36 +1,39 @@
-# Ya Music Downloader
+# Моя музыка
 
-«Моя музыка» для Windows и Android. Сохраняет избранное из Яндекс Музыки
-в обычные MP3 и дополняет локальную библиотеку, когда появляются новые песни.
+Неофициальный клиент Яндекс Музыки для Windows и Android. Синхронизирует избранное, сохраняет доступные песни в MP3 и воспроизводит их без сети.
 
-> **Яндекс Музыка / Yandex Music downloader для Windows и Android.**
-> Скачивание избранного в MP3, синхронизация библиотеки и офлайн-прослушивание.
+**[Скачать установщик для Windows](https://github.com/Holorigg/ya-music-downloader/releases/download/v2.1.0/MyMusic-Setup.exe)** · [Скачать APK для Android](https://github.com/Holorigg/ya-music-downloader/releases/download/v2.0.4/Ya-Music-Downloader-2.0.4-Android.apk)
 
-<sub>Неофициальный проект. Не связан с Яндексом и сервисом «Яндекс Музыка».</sub>
+| Платформа | Версия | Как запустить |
+| --- | --- | --- |
+| Windows 10 22H2 / 11, x64 | [2.1.0](https://github.com/Holorigg/ya-music-downloader/releases/tag/v2.1.0) | Запусти `MyMusic-Setup.exe`. Права администратора не нужны. |
+| Windows без установки | [2.1.0](https://github.com/Holorigg/ya-music-downloader/releases/download/v2.1.0/MyMusic.exe) | Сохрани `MyMusic.exe` в удобной папке и открой его. |
+| Android 8 и новее | [2.0.4](https://github.com/Holorigg/ya-music-downloader/releases/tag/v2.0.4) | Установи APK поверх предыдущей версии. |
 
-Зачем, когда много аналогов? — Просто так, делал в первую очередь для своих нужд.
+## Первый запуск
 
-Проект буду поддерживать по мере поступления проблем, так что в случае чего —
-оставляйте issue, постараемся разобраться :)
+1. Открой «Аккаунт» и войди через официальный сайт Яндекса.
+2. В настройках выбери папку для сохранения музыки.
+3. Открой библиотеку и запусти синхронизацию.
 
-## Скачать
+При переходе с Windows 2.0.4 сначала закрой старую версию. Установщик сохраняет профиль и музыку. В дальнейшем проверять новые версии можно в настройках.
 
-[Релизы Windows и Android](https://github.com/Holorigg/ya-music-downloader/releases/latest).
-У обеих платформ общий номер версии.
+[Инструкция](docs/usage.md) · [Все релизы](https://github.com/Holorigg/ya-music-downloader/releases) · [Сообщить о проблеме](https://github.com/Holorigg/ya-music-downloader/issues)
 
-- **Android:** установи APK. Обновление устанавливается поверх прежней версии.
-- **Windows:** распакуй portable ZIP и запусти `MyMusic.exe` либо скачай
-  отдельный EXE. Python, Qt и FFmpeg включены. Windows 10 22H2 / 11, x64.
+## Windows
 
-![Библиотека Windows в тёмной теме](docs/screenshots/desktop-dark.png)
+![Главная Windows в тёмной теме](docs/screenshots/desktop-rust-dark.png)
+
+**Ctrl+K** открывает поиск по Яндекс Музыке, **Ctrl+F** ищет в библиотеке. В каталоге есть чарты России и мира, плейлисты, персональная подборка и похожие треки. Сердечко меняет избранное в аккаунте. Скачанные песни играют внутри приложения, остальные открываются на сайте Яндекс Музыки.
+
+[Каталог](docs/screenshots/desktop-rust-catalog.png) · [Синхронный текст](docs/screenshots/desktop-rust-stage.png) · [Светлая тема](docs/screenshots/desktop-rust-light.png)
+
+## Android
 
 <p align="center">
   <img src="docs/screenshots/android-dark.png" width="280" alt="Android: тёмная тема">
   <img src="docs/screenshots/android-light.png" width="280" alt="Android: светлая тема">
 </p>
-
-Все треки, исполнители и обложки на скриншотах выдуманы.
-[Светлая тема Windows](docs/screenshots/desktop-light.png).
 
 ## Возможности
 
@@ -49,10 +52,10 @@
 
 | | Windows | Android |
 |---|---|---|
-| Интерфейс | Python / PySide6 | Java / Material 3 |
-| Воспроизведение | Назначенный плеер Windows | Встроенный плеер |
+| Интерфейс | Rust / GPUI CE | Java / Material 3 |
+| Воспроизведение | Встроенный плеер | Встроенный плеер |
 | Автосинхронизация | Пока приложение открыто, включая свёрнутое окно | Фоновая задача Android |
-| Системные цвета | Акцент Windows | Material You на поддерживаемых устройствах |
+| Системные цвета | Тема Windows и цвета обложки | Material You на поддерживаемых устройствах |
 
 Автоматический режим изначально выключен. На Android время фонового запуска
 зависит от ограничений системы; есть настройка «Только Wi-Fi».
@@ -61,11 +64,11 @@
 
 ### Windows
 
-Нужны Python 3.12 x64 и FFmpeg с FFprobe в `PATH`.
+Нужны Rust x64 MSVC, Visual Studio Build Tools с C++ и Windows SDK.
 
 ```powershell
 cd desktop
-.\setup.ps1
+.\build-rust.ps1
 .\Start-Music.cmd
 ```
 
@@ -113,8 +116,7 @@ Debug-версия устанавливается отдельно от обыч
 за описание форматов и параметров API, [Qt for Python](https://doc.qt.io/qtforpython-6/),
 [Material Components](https://github.com/material-components/material-components-android),
 [Mutagen](https://github.com/quodlibet/mutagen) и [FFmpeg](https://ffmpeg.org/)
-за компоненты приложения. Клиент HTTPS написан в этом проекте;
-Python-библиотека `yandex-music-api` не импортируется.
+за компоненты приложения. В прежнем клиенте Windows Python-библиотека `yandex-music-api` не импортируется.
 
 Иконка приложения создана с GPT Image. Близкий проект сообщества:
 [llistochek/yandex-music-downloader](https://github.com/llistochek/yandex-music-downloader).

@@ -1,4 +1,4 @@
-"""Keep Windows, Android and release tags on the same version."""
+"""Check native Windows tags and the original paired Android/Python releases."""
 from __future__ import annotations
 
 import argparse
@@ -37,11 +37,15 @@ def main() -> int:
     try:
         version = check((ROOT / 'desktop/app.py').read_text(encoding='utf-8'),
                         (ROOT / 'android/android-app/build.gradle').read_text(encoding='utf-8'),
-                        args.tag)
+                        None)
+        cargo = (ROOT / 'desktop/rust/Cargo.toml').read_text(encoding='utf-8')
+        native, = re.findall(r'^version\s*=\s*"(\d+\.\d+\.\d+)"', cargo, re.MULTILINE)
+        if args.tag and args.tag != 'v' + native:
+            raise ValueError('Windows release tag must be v' + native + '.')
     except (OSError, ValueError, SyntaxError) as exc:
         print('Version check failed:', exc)
         return 1
-    print('Windows and Android:', version)
+    print('Windows:', native, 'Android and legacy:', version)
     return 0
 
 

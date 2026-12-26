@@ -21,7 +21,7 @@ jobs:
           python-version: '3.12'
       - name: Check public source tree
         run: python tools/check_public_tree.py
-      - name: Check matching application versions
+      - name: Check application versions
         run: python tools/check_versions.py
       - name: Check release tag
         if: startsWith(github.ref, 'refs/tags/')
@@ -35,6 +35,22 @@ jobs:
         env:
           QT_QPA_PLATFORM: offscreen
         run: python -X utf8 run_checks.py
+
+  native-windows:
+    runs-on: windows-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - run: python tools/fetch_test_ffmpeg.py
+      - run: cargo test --release --locked
+        working-directory: desktop/rust
+      - run: cargo clippy --release --locked --all-targets -- -D warnings
+        working-directory: desktop/rust
+      - run: .\desktop\build-rust.ps1
+      - run: cargo fmt --check
+        working-directory: desktop/rust
 
   android:
     runs-on: windows-latest
